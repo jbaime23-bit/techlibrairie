@@ -4,11 +4,15 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ConsentBanner } from "@/components/legal/consent-banner";
+import { AdSenseScript } from "@/components/publicite/AdSenseScript";
+import { PwaRegister } from "@/components/pwa/pwa-install";
 import { getConsent } from "@/lib/consent";
+import { adSenseEnabled } from "@/lib/adsense";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
+  applicationName: "TechLibrairie",
   title: {
     default: "TechLibrairie Édition | Maison d'édition numérique et boutique de livres PDF",
     template: "%s | TechLibrairie",
@@ -33,10 +37,15 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const consent = await getConsent();
+  const adsEnabled = await adSenseEnabled(consent);
 
   return (
     <html lang="fr">
+      <head>
+        <AdSenseScript enabled={adsEnabled} />
+      </head>
       <body className="flex min-h-screen flex-col font-sans">
+        <PwaRegister />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
