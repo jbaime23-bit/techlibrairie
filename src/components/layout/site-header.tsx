@@ -1,12 +1,13 @@
 // src/components/layout/site-header.tsx
 // En-tête adaptatif : deux sections (Édition, prioritaire, et Boutique) avec chacune son sous-menu et sa
-// couleur ; menu déroulant sur téléphone ; menu du compte selon le rôle.
+// couleur ; menu déroulant sur téléphone ; menu du compte selon le rôle ; bouton d'installation de l'application.
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SignOutButton } from "@/components/layout/sign-out-button";
+import { InstallAppButton } from "@/components/pwa/pwa-install";
 
 type Section = "edition" | "boutique";
 
@@ -191,6 +192,8 @@ export function SiteHeader({
             </Link>
           )}
 
+          <InstallAppButton className="btn-secondary hidden px-3 py-2 md:inline-flex" />
+
           <Link href="/edition/deposer" className="btn-accent hidden px-4 py-2 sm:inline-flex">
             Déposer un manuscrit
           </Link>
@@ -311,6 +314,8 @@ export function SiteHeader({
               Déposer un manuscrit
             </Link>
 
+            <InstallAppButton className="btn-secondary w-full" onDone={() => setMenuOpen(false)} />
+
             <div className={`rounded-2xl border p-3 ${subBarClass}`}>
               <p className="eyebrow mb-2 opacity-80">{isEdition ? "Édition" : "Boutique"}</p>
               <ul className="space-y-1 text-sm font-semibold">
@@ -399,4 +404,4 @@ export function SiteHeader({
       )}
     </header>
   );
-                             }
+}
